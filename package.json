@@ -1,0 +1,13 @@
+{
+  "name": "pulse-social-platform",
+  "version": "1.0.0",
+  "description": "Mini social media platform with user profiles, posts, comments, likes, and follows.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/api.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

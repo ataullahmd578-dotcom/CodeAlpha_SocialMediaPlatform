@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse — Mini Social Media Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="left-rail" aria-label="Primary navigation">
+      <div class="rail-inner">
+        <a href="#feed" class="brand" id="brandLink">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </span>
+          <span class="brand-name">Pulse</span>
+        </a>
+
+        <nav class="nav-links">
+          <button class="nav-item active" data-nav="explore" id="navExplore">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Home Feed</span>
+          </button>
+          <button class="nav-item" data-nav="following" id="navFollowing">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Following</span>
+          </button>
+          <button class="nav-item" data-nav="profile" id="navProfile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profile</span>
+          </button>
+          <button class="nav-item" id="themeToggleBtn" type="button" title="Toggle dark mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <span id="themeLabel">Dark Mode</span>
+          </button>
+        </nav>
+
+        <button class="btn btn-primary btn-compose-rail" id="railComposeBtn" type="button">
+          New Post
+        </button>
+
+        <div class="rail-user-slot" id="railUserSlot"></div>
+      </div>
+    </aside>
+
+    <!-- Center Main Column -->
+    <main class="main-column">
+      <!-- Mobile Top Bar -->
+      <header class="mobile-header">
+        <span class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </span>
+          <span class="brand-name">Pulse</span>
+        </span>
+        <div class="mobile-actions">
+          <button class="btn btn-ghost btn-sm" id="mobileThemeBtn" type="button" aria-label="Toggle theme">Theme</button>
+          <button class="btn btn-primary btn-sm" id="mobileAuthBtn" type="button">Sign In</button>
+        </div>
+      </header>
+
+      <!-- Feed View -->
+      <section id="feedView" class="view-section">
+        <div class="sticky-header">
+          <div class="feed-tabs" role="tablist">
+            <button class="tab-btn active" data-feed-tab="explore" role="tab" aria-selected="true">For You</button>
+            <button class="tab-btn" data-feed-tab="following" role="tab" aria-selected="false">Following</button>
+          </div>
+        </div>
+
+        <!-- Active Filter Banner -->
+        <div id="activeFilterBar" class="filter-bar hidden">
+          <span id="activeFilterText"></span>
+          <button class="btn btn-ghost btn-xs" id="clearFilterBtn" type="button">Clear</button>
+        </div>
+
+        <!-- Post Composer -->
+        <div id="composerContainer" class="composer-card">
+          <div id="composerSignedIn" class="composer-inner hidden">
+            <div id="composerAvatar"></div>
+            <form id="postForm" class="composer-form">
+              <textarea
+                id="postContentInput"
+                placeholder="What's happening? Use #hashtags to tag topics..."
+                maxlength="500"
+                rows="3"
+                required
+              ></textarea>
+              <div id="imageUrlRow" class="image-url-row hidden">
+                <input
+                  type="url"
+                  id="postImageInput"
+                  placeholder="Optional image URL (https://...)"
+                />
+                <button type="button" class="btn btn-ghost btn-xs" id="removeImageBtn">Remove</button>
+              </div>
+              <div class="composer-footer">
+                <div class="composer-tools">
+                  <button type="button" class="icon-btn" id="toggleImageInputBtn" title="Attach image URL">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <span>Image URL</span>
+                  </button>
+                </div>
+                <div class="composer-submit-group">
+                  <span class="char-count" id="postCharCount">0 / 500</span>
+                  <button type="submit" class="btn btn-primary btn-sm" id="publishPostBtn">Post</button>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div id="composerGuest" class="guest-banner">
+            <div>
+              <h2>Join the conversation on Pulse</h2>
+              <p>Sign in or create an account to post updates, comment, like posts, and follow creators.</p>
+            </div>
+            <div class="guest-actions">
+              <button class="btn btn-primary btn-sm" id="guestSignInBtn" type="button">Sign In / Register</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Posts List -->
+        <div id="postsList" class="posts-list" aria-live="polite"></div>
+      </section>
+
+      <!-- Profile View -->
+      <section id="profileView" class="view-section hidden">
+        <div class="sticky-header profile-top-bar">
+          <button class="icon-btn" id="profileBackBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            <span>Back</span>
+          </button>
+          <div class="profile-header-title">
+            <strong id="profileHeaderName">Profile</strong>
+            <span id="profileHeaderCount" class="muted-sm"></span>
+          </div>
+        </div>
+        <div id="profileCard"></div>
+        <div class="feed-tabs profile-tabs">
+          <button class="tab-btn active" data-profile-tab="posts">Posts</button>
+          <button class="tab-btn" data-profile-tab="likes">Likes</button>
+        </div>
+        <div id="profilePostsList" class="posts-list"></div>
+      </section>
+    </main>
+
+    <!-- Right Discovery Sidebar -->
+    <aside class="right-rail" aria-label="Search and discovery">
+      <div class="right-inner">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" placeholder="Search posts or @people..." autocomplete="off" />
+        </div>
+
+        <div id="searchUsersCard" class="sidebar-card hidden">
+          <h3>People</h3>
+          <div id="searchUsersList" class="sidebar-list"></div>
+        </div>
+
+        <div class="sidebar-card">
+          <h3>Who to follow</h3>
+          <div id="suggestionsList" class="sidebar-list"></div>
+        </div>
+
+        <div class="sidebar-card">
+          <h3>Trending topics</h3>
+          <div id="trendingList" class="trending-list"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <button class="mobile-nav-btn active" data-nav="explore">Feed</button>
+    <button class="mobile-nav-btn" data-nav="following">Following</button>
+    <button class="mobile-nav-btn" data-nav="profile">Profile</button>
+  </nav>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="authModalTitle">Welcome to Pulse</h2>
+        <button class="icon-btn close-modal" data-close-modal="authModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-auth-tab="login">Sign In</button>
+        <button class="tab-btn" data-auth-tab="register">Create Account</button>
+      </div>
+
+      <form id="loginForm" class="modal-form">
+        <label>
+          <span>Username or Email</span>
+          <input type="text" id="loginIdentifier" required placeholder="alex or alex@pulse.social" />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" id="loginPassword" required placeholder="Enter password" />
+        </label>
+        <p class="form-error hidden" id="loginError"></p>
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+
+        <div class="demo-accounts">
+          <span class="demo-label">Quick demo sign-in (password: <code>password123</code>):</span>
+          <div class="demo-chips">
+            <button type="button" class="demo-chip" data-demo-user="alex">@alex</button>
+            <button type="button" class="demo-chip" data-demo-user="maya">@maya</button>
+            <button type="button" class="demo-chip" data-demo-user="devon">@devon</button>
+            <button type="button" class="demo-chip" data-demo-user="sara">@sara</button>
+          </div>
+        </div>
+      </form>
+
+      <form id="registerForm" class="modal-form hidden">
+        <label>
+          <span>Username</span>
+          <input type="text" id="regUsername" required pattern="[a-zA-Z0-9_]{3,24}" placeholder="jordan_dev" />
+        </label>
+        <label>
+          <span>Display Name</span>
+          <input type="text" id="regDisplayName" required maxlength="50" placeholder="Jordan Lee" />
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" id="regEmail" required placeholder="jordan@example.com" />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" id="regPassword" required minlength="6" placeholder="At least 6 characters" />
+        </label>
+        <p class="form-error hidden" id="registerError"></p>
+        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="editProfileModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editProfileTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="editProfileTitle">Edit Profile</h2>
+        <button class="icon-btn close-modal" data-close-modal="editProfileModal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="editProfileForm" class="modal-form">
+        <label>
+          <span>Display Name</span>
+          <input type="text" id="editDisplayName" required maxlength="50" />
+        </label>
+        <label>
+          <span>Bio</span>
+          <textarea id="editBio" rows="3" maxlength="200" placeholder="Tell people about yourself..."></textarea>
+        </label>
+        <label>
+          <span>Location</span>
+          <input type="text" id="editLocation" maxlength="60" placeholder="City, Country" />
+        </label>
+        <label>
+          <span>Avatar Image URL (optional)</span>
+          <input type="url" id="editAvatarUrl" placeholder="https://..." />
+        </label>
+        <div class="color-picker-group">
+          <span>Profile Accent Color</span>
+          <div class="color-swatches" id="accentSwatches">
+            <button type="button" class="swatch" data-color="#2563eb" style="background:#2563eb" aria-label="Blue"></button>
+            <button type="button" class="swatch" data-color="#db2777" style="background:#db2777" aria-label="Pink"></button>
+            <button type="button" class="swatch" data-color="#059669" style="background:#059669" aria-label="Emerald"></button>
+            <button type="button" class="swatch" data-color="#7c3aed" style="background:#7c3aed" aria-label="Violet"></button>
+            <button type="button" class="swatch" data-color="#ea580c" style="background:#ea580c" aria-label="Orange"></button>
+            <button type="button" class="swatch" data-color="#0891b2" style="background:#0891b2" aria-label="Cyan"></button>
+            <button type="button" class="swatch" data-color="#dc2626" style="background:#dc2626" aria-label="Red"></button>
+            <button type="button" class="swatch" data-color="#4f46e5" style="background:#4f46e5" aria-label="Indigo"></button>
+          </div>
+        </div>
+        <p class="form-error hidden" id="editProfileError"></p>
+        <button type="submit" class="btn btn-primary btn-full">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Followers / Following Modal -->
+  <div id="connectionsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="connectionsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="connectionsModalTitle">Connections</h2>
+        <button class="icon-btn close-modal" data-close-modal="connectionsModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="connectionsList" class="connections-list"></div>
+    </div>
+  </div>
+
+  <!-- Edit Post Modal -->
+  <div id="editPostModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editPostTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="editPostTitle">Edit Post</h2>
+        <button class="icon-btn close-modal" data-close-modal="editPostModal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="editPostForm" class="modal-form">
+        <input type="hidden" id="editPostId" />
+        <label>
+          <span>Post Content</span>
+          <textarea id="editPostContent" rows="4" maxlength="500" required></textarea>
+        </label>
+        <label>
+          <span>Image URL (optional)</span>
+          <input type="url" id="editPostImage" placeholder="https://..." />
+        </label>
+        <p class="form-error hidden" id="editPostError"></p>
+        <button type="submit" class="btn btn-primary btn-full">Update Post</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
